@@ -656,7 +656,24 @@
       pointer-events: none
     }
 
+    .skills-eye-art {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      right: -8%;
+      width: 82%;
+      max-height: 125%;
+      object-fit: cover;
+      opacity: .42;
+      filter: saturate(1.2) contrast(1.05);
+      transform: translate3d(0, -50%, 0) scale(1.03);
+      animation: skills-eye-pan 14s ease-in-out infinite alternate;
+      pointer-events: none
+    }
+
     .skills-layout {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: .72fr 1.28fr;
       gap: 38px
@@ -701,6 +718,8 @@
     }
 
     .edu {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 20px;
@@ -880,6 +899,16 @@
       }
     }
 
+    @keyframes skills-eye-pan {
+      from {
+        transform: translate3d(1%, -50%, 0) scale(1.02)
+      }
+
+      to {
+        transform: translate3d(-2%, -50%, 0) scale(1.08)
+      }
+    }
+
     @media(max-width:850px) {
       .hero {
         grid-template-columns: 1fr .86fr;
@@ -911,6 +940,12 @@
       .skills-layout {
         grid-template-columns: 1fr;
         gap: 22px
+      }
+
+      .skills-eye-art {
+        right: -15%;
+        width: 94%;
+        opacity: .34
       }
 
       .skills-intro h2 {
@@ -1091,6 +1126,13 @@
 
       .skills {
         padding: 17px
+      }
+
+      .skills-eye-art {
+        right: -25%;
+        width: 125%;
+        max-height: 72%;
+        opacity: .25
       }
 
       .skill-groups {
@@ -1645,6 +1687,7 @@
 
     <section class="section wrap" id="skills">
       <div class="skills">
+        <img class="skills-eye-art" src="assets/skills-eye.png" alt="" aria-hidden="true">
         <div class="skills-layout">
           <div class="skills-intro"><span class="kicker">03 / My toolkit</span>
             <h2>Tools I use<br><em>to make.</em></h2>
