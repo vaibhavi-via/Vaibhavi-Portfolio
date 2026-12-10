@@ -656,37 +656,7 @@
       pointer-events: none
     }
 
-    .skills-girl {
-      position: absolute;
-      z-index: 0;
-      top: 4%;
-      right: 1%;
-      width: min(440px, 48%);
-      overflow: visible;
-      opacity: .48;
-      filter: drop-shadow(0 0 32px #9169ee42);
-      pointer-events: none
-    }
-
-    .skills-girl-eyes {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: skills-girl-blink 7s ease-in-out infinite
-    }
-
-    .skills-girl-gaze {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: skills-girl-gaze 5s ease-in-out infinite alternate
-    }
-
-    .skills-girl-glint {
-      animation: skills-girl-glint 2.8s ease-in-out infinite alternate
-    }
-
     .skills-layout {
-      position: relative;
-      z-index: 1;
       display: grid;
       grid-template-columns: .72fr 1.28fr;
       gap: 38px
@@ -731,8 +701,6 @@
     }
 
     .edu {
-      position: relative;
-      z-index: 1;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 20px;
@@ -912,39 +880,6 @@
       }
     }
 
-    @keyframes skills-girl-blink {
-      0%,
-      44%,
-      47%,
-      100% {
-        transform: scaleY(1)
-      }
-
-      45.5% {
-        transform: scaleY(.035)
-      }
-    }
-
-    @keyframes skills-girl-gaze {
-      from {
-        transform: translateX(-9px)
-      }
-
-      to {
-        transform: translateX(11px)
-      }
-    }
-
-    @keyframes skills-girl-glint {
-      from {
-        opacity: .45
-      }
-
-      to {
-        opacity: .95
-      }
-    }
-
     @media(max-width:850px) {
       .hero {
         grid-template-columns: 1fr .86fr;
@@ -976,11 +911,6 @@
       .skills-layout {
         grid-template-columns: 1fr;
         gap: 22px
-      }
-
-      .skills-girl {
-        right: 1%;
-        opacity: .4
       }
 
       .skills-intro h2 {
@@ -1161,13 +1091,6 @@
 
       .skills {
         padding: 17px
-      }
-
-      .skills-girl {
-        top: 3%;
-        right: 1%;
-        width: 75%;
-        opacity: .24
       }
 
       .skill-groups {
@@ -1722,69 +1645,6 @@
 
     <section class="section wrap" id="skills">
       <div class="skills">
-        <svg class="skills-girl" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="skills-girl-hair" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#15102f"></stop>
-              <stop offset=".55" stop-color="#302062"></stop>
-              <stop offset="1" stop-color="#10142f"></stop>
-            </linearGradient>
-            <linearGradient id="skills-girl-face" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#d9b8e9"></stop>
-              <stop offset=".5" stop-color="#9d83c7"></stop>
-              <stop offset="1" stop-color="#51477f"></stop>
-            </linearGradient>
-            <radialGradient id="skills-girl-iris">
-              <stop offset="0" stop-color="#ffd8fb"></stop>
-              <stop offset=".24" stop-color="#ff6ca8"></stop>
-              <stop offset=".7" stop-color="#a45bff"></stop>
-              <stop offset="1" stop-color="#34206f"></stop>
-            </radialGradient>
-            <filter id="skills-girl-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur>
-              <feMerge>
-                <feMergeNode in="blur"></feMergeNode>
-                <feMergeNode in="SourceGraphic"></feMergeNode>
-              </feMerge>
-            </filter>
-          </defs>
-          <path d="M87 347C51 295 48 221 55 145 63 48 128 8 238 10c116-8 180 53 187 144 6 76-2 143-38 193l-83-37H163Z"
-            fill="url(#skills-girl-hair)" stroke="#a88fff" stroke-opacity=".65" stroke-width="3"></path>
-          <path d="M122 114c7-49 57-75 118-75s111 26 118 75l-12 118c-7 58-48 94-106 94s-99-36-106-94Z"
-            fill="url(#skills-girl-face)" stroke="#e4caff" stroke-opacity=".45" stroke-width="2"></path>
-          <path d="M63 183C47 92 94 24 174 14c35-5 60 8 76 27 33-27 79-31 117-8 47 28 64 82 48 149-27-23-44-57-52-93-28 37-66 59-111 58-43-1-77-19-103-48-15 40-43 69-86 84Z"
-            fill="url(#skills-girl-hair)" stroke="#c4b5fd" stroke-opacity=".55" stroke-width="3"></path>
-          <path d="M86 89c-18 65-10 161-36 236 37-22 52-59 58-104M393 91c25 73 13 158 40 226-39-21-54-59-60-102"
-            fill="none" stroke="#ed76de" stroke-opacity=".64" stroke-width="8" stroke-linecap="round"></path>
-          <path d="M121 155c17-17 42-24 65-17M294 138c24-7 49 0 66 17"
-            fill="none" stroke="#34265c" stroke-width="9" stroke-linecap="round"></path>
-          <g class="skills-girl-eyes">
-            <path d="M119 193c19-25 55-32 84-17 9 5 16 12 21 20-20 27-56 34-85 18-9-5-16-12-20-21Z"
-              fill="#f3e8ff" stroke="#211438" stroke-width="5"></path>
-            <path d="M256 196c5-8 12-15 21-20 29-15 65-8 84 17-4 9-11 16-20 21-29 16-65 9-85-18Z"
-              fill="#f3e8ff" stroke="#211438" stroke-width="5"></path>
-            <g class="skills-girl-gaze">
-              <ellipse cx="176" cy="195" rx="20" ry="27" fill="url(#skills-girl-iris)"
-                filter="url(#skills-girl-glow)"></ellipse>
-              <ellipse cx="304" cy="195" rx="20" ry="27" fill="url(#skills-girl-iris)"
-                filter="url(#skills-girl-glow)"></ellipse>
-              <ellipse cx="176" cy="197" rx="8" ry="14" fill="#100a20"></ellipse>
-              <ellipse cx="304" cy="197" rx="8" ry="14" fill="#100a20"></ellipse>
-              <circle cx="169" cy="184" r="5" fill="#fff2ff"></circle>
-              <circle cx="297" cy="184" r="5" fill="#fff2ff"></circle>
-            </g>
-            <path d="M118 192c18-28 56-36 87-18M255 174c31-18 69-10 87 18"
-              fill="none" stroke="#211438" stroke-width="7" stroke-linecap="round"></path>
-            <path d="m125 181-10-10m23-9-5-12m68 12 8-11m146 30 10-10m-23-9 5-12m-68 12-8-11"
-              fill="none" stroke="#211438" stroke-width="4" stroke-linecap="round"></path>
-          </g>
-          <path d="m240 202-7 31 12 3M221 260c12 7 26 7 38 0"
-            fill="none" stroke="#493660" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"></path>
-          <path class="skills-girl-glint" d="M116 309c29-17 40-45 47-72m149-178c36 9 59 34 71 65"
-            fill="none" stroke="#ff709e" stroke-width="4" stroke-linecap="round" filter="url(#skills-girl-glow)"></path>
-          <path d="M111 111c25-46 61-64 93-67m152 42c17 18 27 40 31 63"
-            fill="none" stroke="#d0aaff" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"></path>
-        </svg>
         <div class="skills-layout">
           <div class="skills-intro"><span class="kicker">03 / My toolkit</span>
             <h2>Tools I use<br><em>to make.</em></h2>
