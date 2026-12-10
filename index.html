@@ -633,10 +633,27 @@
     }
 
     .skills {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       border: 1px solid var(--line);
       background: #0c0e20;
       border-radius: 14px;
       padding: 25px
+    }
+
+    .skills::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 30% 38%, #9169ee38, transparent 38%),
+        radial-gradient(ellipse at 72% 62%, #e94b7824, transparent 35%),
+        conic-gradient(from 230deg at 50% 50%, transparent 0deg 225deg, #956df412 260deg, transparent 310deg);
+      filter: blur(24px);
+      animation: skills-ambient 18s ease-in-out infinite alternate;
+      pointer-events: none
     }
 
     .skills-layout {
@@ -850,6 +867,16 @@
 
       50% {
         box-shadow: 0 0 0 7px #b6ee6910
+      }
+    }
+
+    @keyframes skills-ambient {
+      from {
+        transform: translate3d(-2%, -1%, 0) rotate(-4deg) scale(.98)
+      }
+
+      to {
+        transform: translate3d(2%, 1%, 0) rotate(4deg) scale(1.04)
       }
     }
 
